@@ -60,7 +60,6 @@ class FilamentAutographServiceProvider extends PackageServiceProvider
     {
         return [
             AlpineComponent::make('filament-autograph', __DIR__ . '/../resources/dist/filament-autograph.js'),
-            Css::make('filament-autograph-styles', __DIR__ . '/../resources/dist/filament-autograph.css'),
         ];
     }
 }

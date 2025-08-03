@@ -2,8 +2,8 @@
 
 namespace Saade\FilamentAutograph\Forms\Components\Actions;
 
-use Filament\Forms\Components\Actions\Action;
-use Filament\Support\Enums\ActionSize;
+use Filament\Actions\Action;
+use Filament\Support\Enums\Size;
 use Saade\FilamentAutograph\Forms\Components\SignaturePad;
 
 class UndoAction extends Action
@@ -17,13 +17,15 @@ class UndoAction extends Action
     {
         parent::setUp();
 
+        $this->extraAttributes(['x-ref' => 'undo']);
+
         $this->iconButton()->icon('heroicon-o-arrow-uturn-left')->color('gray');
 
         $this->label(fn (): string => __('filament-autograph::filament-autograph.actions.undo.label'));
 
         $this->livewireClickHandlerEnabled(false);
 
-        $this->size(ActionSize::Small);
+        $this->size(Size::Small);
 
         $this->visible(
             fn (SignaturePad $component): bool => $component->isUndoable()

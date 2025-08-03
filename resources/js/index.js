@@ -39,6 +39,16 @@ export default function signaturePadFormComponent({
                 velocityFilterWeight,
             })
 
+            this.$refs.clear && this.$refs.clear.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.clear();
+            });
+
+            this.$refs.undo && this.$refs.undo.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.undo();
+            });
+
             if (disabled) {
                 this.signaturePad.off()
             }
